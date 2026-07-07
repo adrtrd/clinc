@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-tajawal: "Cairo", sans-serif;
+  --font-ibm: "Cairo", sans-serif;
+}
+
+/* Reset template adjustments */
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  text-align: right !important;
+  border-inline: none !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Cairo", sans-serif;
+}
+
+/* Custom Scrollbar for a premium look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glowing Pulse Line Animation (Heartbeat theme) */
+@keyframes pulse-line {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.heartbeat-path {
+  stroke-dasharray: 1000;
+  animation: pulse-line 12s linear infinite;
+}
+
+.medical-gradient {
+  background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* --- THEME STYLING CONFIG & SYSTEM INTEGRATION (LIGHT/DARK) --- */
+
+:root {
+  --ink: #0f172a;
+  --paper: #f8fafc;
+  --card: #ffffff;
+  --teal: #0d9488;
+  --amber: #d97706;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --line: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+}
+
+.dark {
+  --ink: #f8fafc;
+  --paper: #090d16;
+  --card: #111827;
+  --teal: #14b8a6;
+  --amber: #f59e0b;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --line: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+}
+
+/* Base style mapping & transitions */
+body {
+  background-color: var(--paper) !important;
+  color: var(--text) !important;
+}
+
+body, div, section, header, aside, main, input, select, textarea, button, table, tr, th, td, p, h1, h2, h3, h4, h5, h6, span, a {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Custom Scrollbar mapping to system colors */
+::-webkit-scrollbar-track {
+  background: var(--paper) !important;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted) !important;
+}
+
+/* Input Focus Glow & Outline */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--teal) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18) !important;
+}
+
+/* Premium Soft Shadows */
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02) !important;
+}
+.shadow, .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.01) !important;
+}
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.dark .shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.15) !important;
+}
+.dark .shadow, .dark .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25), 0 2px 4px -1px rgba(0, 0, 0, 0.15) !important;
+}
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* CSS Utilities & Tailwind Overrides for Dark Mode Compatibility */
+.bg-white {
+  background-color: var(--card) !important;
+}
+.bg-slate-50 {
+  background-color: var(--paper) !important;
+}
+.bg-slate-100 {
+  background-color: var(--line) !important;
+}
+.bg-slate-200 {
+  background-color: var(--line) !important;
+}
+.text-slate-900, .text-slate-800, .text-slate-700 {
+  color: var(--text) !important;
+}
+.text-slate-650, .text-slate-600, .text-slate-500, .text-slate-400 {
+  color: var(--muted) !important;
+}
+.border-slate-100, .border-slate-200 {
+  border-color: var(--line) !important;
+}
+.divide-slate-100 > * + *, .divide-slate-200 > * + * {
+  border-color: var(--line) !important;
+}
+
+/* Interactive focus states */
+.dark input, .dark select, .dark textarea {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+/* Dropdown custom background styles in dark mode */
+.dark select option {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+}
+
+/* Modals overlays glass styling in dark mode */
+.dark .bg-slate-950\/60 {
+  background-color: rgba(9, 13, 22, 0.75) !important;
+}

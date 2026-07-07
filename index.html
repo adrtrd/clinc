@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شِفاء - نظام إدارة العيادات الطبية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <script>
+      window.onerror = function(message, source, lineno, colno, error) {
+        var div = document.createElement('div');
+        div.style.position = 'fixed';
+        div.style.top = '0';
+        div.style.left = '0';
+        div.style.width = '100%';
+        div.style.height = '100%';
+        div.style.backgroundColor = '#7f1d1d';
+        div.style.color = '#fecaca';
+        div.style.padding = '20px';
+        div.style.fontFamily = 'monospace';
+        div.style.zIndex = '99999';
+        div.style.overflow = 'auto';
+        div.innerHTML = '<h1>خطأ تشغيلي في المتصفح (Runtime Error):</h1>' +
+                        '<p><strong>الرسالة:</strong> ' + message + '</p>' +
+                        '<p><strong>الملف:</strong> ' + source + ' (السطر: ' + lineno + ', العمود: ' + colno + ')</p>' +
+                        '<pre>' + (error && error.stack ? error.stack : 'لا يوجد تفاصيل إضافية') + '</pre>';
+        document.body.appendChild(div);
+        return false;
+      };
+      window.addEventListener('unhandledrejection', function(event) {
+        var reason = event.reason;
+        var div = document.createElement('div');
+        div.style.position = 'fixed';
+        div.style.top = '0';
+        div.style.left = '0';
+        div.style.width = '100%';
+        div.style.height = '100%';
+        div.style.backgroundColor = '#7f1d1d';
+        div.style.color = '#fecaca';
+        div.style.padding = '20px';
+        div.style.fontFamily = 'monospace';
+        div.style.zIndex = '99999';
+        div.style.overflow = 'auto';
+        div.innerHTML = '<h1>خطأ تشغيلي (Unhandled Rejection):</h1>' +
+                        '<p><strong>السبب:</strong> ' + reason + '</p>' +
+                        '<pre>' + (reason && reason.stack ? reason.stack : 'لا يوجد تفاصيل إضافية') + '</pre>';
+        document.body.appendChild(div);
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
